@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- A very matcha welcome to you c: -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mauhcāyōtl Landing Page </title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- You've got mail... or emailjs -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+
+<body>
+    <!-- Navigation bar for our sailors yk -->
+    <header class="navbar">
+        <div class="logo">
+            <p>MAUHCĀYŌTL</p>
+        </div>
+        <!-- A strong link for these things jsjsjs -->
+        <nav>
+            <ul class="nav-links">
+                <li>
+                    <a href="#descripcion">Sobre el Juego</a>
+                </li>
+                <li>
+                    <a href="#registro">Registro</a>
+                </li>
+                <li>
+                    <a href="#comentarios">Comentarios</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Buttons buttons buttons -->
+        <div class="nav-buttons">
+            <!-- bienvenue -->
+            <button id="loginBtn" class="btn-purple">
+                <a href="#registro">Iniciar sesión</a>
+            </button>
+
+            <!-- bye bye birdie -->
+            <button id="logoutBtn" class="btn-orange hidden">
+                Cerrar sesión
+            </button>
+        </div>
+
+    </header>
+    <!-- Super hero :)) -->
+    <main>
+        <section class="hero">
+            <!-- a dark night like batman -->
+            <div class="overlay"></div>
+            <div class="hero-content">
+                <h1>MAUHCĀYŌTL</h1>
+                <p>
+                    Horror, cultura mexicana y acción inspirada en leyendas ancestrales.
+                </p>
+
+                <!-- Video pitch timee -->
+                <div class="video-container">
+                    <iframe
+                        src="https://www.youtube.com/embed/kemdWv2Slns"
+                        title="Video Pitch Mauhcayotl"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <button class="btn-orange"> <a href="https://youtu.be/kemdWv2Slns?si=cqDyum5X9X5rmW9f">Ver video pitch</a> </button>
+            </div>
+        </section>
+        <!-- Tell me whyyy... -->
+        <section id="descripcion" class="description-section">
+            <h2>DESCRIPCIÓN</h2>
+            <div class="description-card">
+                <h3>
+                    MAUHCĀYŌTL: El juego de horror de las leyendas mexicanas
+                </h3>
+                <p>
+                    Mauhcāyōtl, significando horror en nahuatl, 
+                    explora un México inspirado en mitos y leyendas ancestrales.
+                    Obtén conocimiento a través de libros antiguos,
+                    enfréntate a criaturas sobrenaturales y descubre
+                    la riqueza cultural mexicana mediante una experiencia
+                    narrativa de acción y horror.
+                </p>
+                <div class="tags">
+                    <span>Acción</span>
+                    <span>Terror</span>
+                    <span>Cultura</span>
+                    <span>Historia</span>
+                    <span>México</span>
+                </div>
+            </div>
+        </section>
+        <!-- Please come back! -->
+        <section id="registro" class="signup-section">
+            <h2>REGISTRO</h2>
+            <form id="signupForm" class="signup-card">
+                <h3>Únete a la comunidad</h3>
+                <p>
+                    Recibe noticias y novedades sobre el lanzamiento del videojuego.
+                </p>
+                <!-- My heart stops everytime I read "you've got EMAIL" -->
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Correo electrónico (ej. tucorreo@gmail.com)"
+                    required>
+                <!-- So what's your name again? -->
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Nombre (ej. Kirby, Tiana, Batman)"
+                    required>
+                <!-- Age is just a numberr -->
+                <input
+                    type="number"
+                    id="edad"
+                    placeholder="Edad (ej. 19)"
+                    required>
+                <!-- Even little Timmy wants to register! -->
+                <label class="checkbox-container">
+                    <input type="checkbox" id="terms">
+                    Acepto términos y condiciones
+                </label>
+                <button type="submit" class="btn-purple"> Registrarme </button>
+            </form>
+        </section>
+        <!-- Why don't you COMMENT more about it? -->
+        <section id="comentarios" class="comments-section">
+            <h2>COMENTARIOS</h2>
+            <div id="commentsContainer">
+                <!-- the real tea -->
+            </div>
+            <!-- Buttons buttons buttons -->
+            <div class="comment-buttons">
+                <button id="loadMoreBtn" class="btn-orange"> Cargar más comentarios </button>
+                <button id="addCommentBtn" class="btn-purple"> Agregar comentario </button>
+            </div>
+        </section>
+    </main>
+    <!-- Big foot, more like big FOOTER -->
+    <footer>
+        <div>
+            <h4>Equipo auxiliar de desarrollo</h4>
+            <p>Yuliette Nuñez</p>
+            <p>Máximo García</p>
+            <p>Valeria Pérez</p>
+        </div>
+        <div>
+            <h4>Objetivos de Desarrollo Sostenible</h4>
+            <p>Nos alineamos con la ONU en</p>
+            <p>4 - Educación de Calidad</p>
+            <p>10 - Reducción de Desigualdades</p>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
