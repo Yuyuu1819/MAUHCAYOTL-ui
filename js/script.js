@@ -2,6 +2,18 @@
    You've got EMAILJS */
 emailjs.init(CONFIG.EMAILJS_PUBLIC_KEY);
 
+/* Fake database for comments lol */
+let comments = [
+    {
+        username:"Kirby",
+        message:"Me encanta la idea del juego."
+    },
+    {
+        username:"Luis Miguel",
+        message:"Una idea novedosa entre tantas apps iguales."
+    }
+];
+
 // Just some DOM stuff yk
 const signupForm = document.getElementById("signupForm");
 const commentsContainer = document.getElementById("commentsContainer");
@@ -9,140 +21,200 @@ const loadMoreBtn = document.getElementById("loadMoreBtn");
 const addCommentBtn = document.getElementById("addCommentBtn");
 const logoutBtn = document.getElementById("logoutBtn");
 
-// Show 'em comments 
+/* Show 'em comments */
 async function loadComments(){
+
     try{
-        const response = await fetch(
-            `${CONFIG.API_URL}/comments`
-        );
-        const comments = await response.json();
+
+        // Clean previous comments
         commentsContainer.innerHTML = "";
+
+        // Dynamic DOM rendering moment
         comments.forEach(comment => {
+
+            // Creating comment cards
             const card = document.createElement("div");
+
             card.classList.add("comment-card");
+
+            // Injecting dynamic HTML
             card.innerHTML = `
                 <h4>${comment.username}</h4>
-
                 <p>${comment.message}</p>
-
             `;
+
+            // Adding cards into the container
             commentsContainer.appendChild(card);
+
         });
+
     }catch(error){
+
         console.error(error);
+
     }
+
 }
 
-// Load from the start (like laufey) 
+/* Load from the start (like laufey) */
 loadComments();
 
-// Add comment 
+/* Add comment */
 addCommentBtn.addEventListener("click", () => {
+
     const text = prompt("Escribe tu comentario:");
+
     if(text){
+
         comments.push({
-            user:"Usuario", text:text
+
+            username:"Usuario",
+            message:text
+
         });
+
+        // Refresh comments dynamically
         loadComments();
+
     }
+
 });
 
-// Load s'more comments 
+/* Load s'more comments */
 loadMoreBtn.addEventListener("click", () => {
+
     comments.push({
-        user:"Nuevo usuario", text:"Nuevo comentario cargado."
+
+        username:"Nuevo usuario",
+        message:"Nuevo comentario cargado."
+
     });
+
+    // DOM refresh without reloading page
     loadComments();
+
 });
 
-// Subscribe for more videos ty 
+/* Subscribe for more videos ty */
 signupForm.addEventListener("submit", async (e) => {
+
+    // Avoid page refresh
     e.preventDefault();
-    // The user data yippie! 
+
+    // The user data yippie!
     const email = document.getElementById("email").value;
+
     const username = document.getElementById("username").value;
+
     const edad = document.getElementById("edad").value;
+
     const terms = document.getElementById("terms").checked;
-    // Validation (not like the one you're looking for dude) 
+
+    // Validation (not like the one you're looking for dude)
     if(!terms){
+
         alert("Debes aceptar términos y condiciones");
+
         return;
+
     }
-    // objectifying users (not toxically, just like oop) 
+
+    // objectifying users (not toxically, just like oop)
     const userData = {
-        email, username, edad
+
+        email,
+        username,
+        edad
+
     };
 
     console.log(userData);
-    // Go fetch! 
+
     try{
-        // Backend request 
-        const response = await fetch("http://localhost:8080/users", {
-            method:"POST",
-            headers:{
-                "Content-Type":"application/json"
-            },
-            body:JSON.stringify(userData)
-        });
 
-        // We need answers 
-        if(response.ok){
-            alert("Usuario registrado correctamente");
-            // Time for the emailjs to shinee 
-            sendEmail(email, username);
-            // Test sign up jsjsjs 
-            localStorage.setItem("loggedUser", username);
-            logoutBtn.classList.remove("hidden");
-        }else{ // Smth go wrong?
-            alert("Error al registrar usuario");
-        }
+        // Local save simulation
+        localStorage.setItem(
+            "registeredUser",
+            JSON.stringify(userData)
+        );
 
-    }catch(error){ // so like fatal?
+        // Successfull response simulation wuuu
+        alert("Usuario registrado correctamente");
+
+        // You've got EmailJS (sending...)
+        sendEmail(email, username);
+
+        // Log in simulation
+        localStorage.setItem("loggedUser", username);
+
+        // Showing logout button dynamically
+        logoutBtn.classList.remove("hidden");
+
+    }catch(error){
+
         console.error(error);
-        alert("No se pudo conectar con el backend");
+
+        alert("Womp womp, ocurrió un error :c");
+
     }
+
 });
 
-// Time to actually send the mail, or email 
+/* Time to actually send the mail, or email */
 function sendEmail(email, username){
-    emailjs.send( 
+
+    emailjs.send(
+
         CONFIG.EMAILJS_SERVICE_ID,
+
         CONFIG.EMAILJS_TEMPLATE_ID,
+
         {
-            to_email:email, to_name:username
+            to_email:email,
+            to_name:username
         }
+
     ).then(() => {
+
         console.log("Correo enviado");
+
     }).catch(error => {
+
         console.error(error);
+
     });
+
 }
+
 /* Bye bye birdie */
 logoutBtn.addEventListener("click", () => {
+
     const confirmacion = confirm("¿Deseas cerrar sesión?");
+
     if(confirmacion){
+
         localStorage.removeItem("loggedUser");
+
         logoutBtn.classList.add("hidden");
+
         alert("Sesión cerrada");
+
     }
+
 });
 
 /* Metrics type of moment
    Let the clicks raiinn */
 document.addEventListener("click", async () => {
-    try{
-        await fetch("http://localhost:8080/metrics", {
-            method:"POST",
-            headers:{
-                "Content-Type":"application/json"
-            },
-            body:JSON.stringify({
-                eventType:"CLICK",
-                timestamp:new Date()
-            })
-        });
 
-    }catch(error){ // issues...
+    try{
+
+        console.log("Click registrado");
+
+    }catch(error){
+
         console.log("Error con métricas");
+
     }
+
 });
